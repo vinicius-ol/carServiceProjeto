@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Cars</title></head>
+<body>
+<h1>Cadastro de Carros</h1>
+<form action="/save" method="post">
+    <input type="text" name="name" placeholder="Nome do carro"/>
+    <button type="submit">Salvar</button>
+</form>
+
+<ul>
+    <li th:each="car : ${cars}">
+        <span th:text="${car.name}"></span>
+        <a th:href="@{'/delete/' + ${car.id}}">Excluir</a>
+    </li>
+</ul>
+</body>
+</html>
